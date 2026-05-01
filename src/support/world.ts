@@ -1,0 +1,15 @@
+import { World, IWorldOptions, setWorldConstructor } from '@cucumber/cucumber'
+import { Browser, BrowserContext, Page } from '@playwright/test'
+
+export class CustomWorld extends World {
+  browser!: Browser
+  context!: BrowserContext
+  page!: Page
+  scenarioName: string = ''
+
+  constructor(options: IWorldOptions) {
+    super(options)
+  }
+}
+
+setWorldConstructor(CustomWorld)

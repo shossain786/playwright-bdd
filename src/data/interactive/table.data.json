@@ -1,0 +1,8 @@
+{
+  "newRow": {
+    "name": "Test Automation",
+    "email": "test.automation@example.com",
+    "role": "QA Engineer",
+    "status": "Active"
+  }
+}

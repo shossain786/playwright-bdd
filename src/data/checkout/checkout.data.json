@@ -1,0 +1,13 @@
+{
+  "step1": {
+    "name": "John Doe",
+    "email": "john.doe@example.com"
+  },
+  "step2": {
+    "address": "123 Automation Street",
+    "city": "Pune"
+  },
+  "step3": {
+    "cardNumber": "4111111111111111"
+  }
+}

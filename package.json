@@ -1,0 +1,22 @@
+{
+  "name": "playwright-bdd-enterprise",
+  "version": "1.0.0",
+  "description": "Enterprise BDD automation framework using Cucumber and Playwright for panjatan.netlify.app",
+  "scripts": {
+    "test": "cross-env TS_NODE_PROJECT=tsconfig.tsnode.json cucumber-js",
+    "test:smoke": "cross-env TS_NODE_PROJECT=tsconfig.tsnode.json cucumber-js --profile smoke",
+    "test:sanity": "cross-env TS_NODE_PROJECT=tsconfig.tsnode.json cucumber-js --profile sanity",
+    "test:regression": "cross-env TS_NODE_PROJECT=tsconfig.tsnode.json cucumber-js --profile regression",
+    "report": "ts-node src/utils/report.generator.ts",
+    "posttest": "npm run report"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "10.9.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "cross-env": "^10.1.0",
+    "multiple-cucumber-html-reporter": "^3.8.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

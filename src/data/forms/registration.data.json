@@ -1,0 +1,12 @@
+{
+  "valid": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+919876543210",
+    "country": "India",
+    "gender": "Male",
+    "interests": ["Coding", "Testing"],
+    "bio": "Senior automation engineer with 5 years of experience in Playwright and Selenium."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "expectedNames": [
+    "Priya Sharma",
+    "Rajesh Kumar",
+    "Anjali Patel",
+    "Arun Singh",
+    "Meera Reddy"
+  ],
+  "newRow": {
+    "name": "Test User",
+    "email": "test.user@example.com",
+    "role": "Tester",
+    "status": "Active"
+  }
+}
