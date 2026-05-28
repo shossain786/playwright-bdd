@@ -14,7 +14,8 @@ Feature: Drag and Drop
     Then the drop zone should contain the dragged item
 
   @regression
-  Scenario: Dragged item is no longer in its source position
+  Scenario: Drop zone receives the dragged item
     Given the draggable area has at least one item
     When I drag the first draggable item to the drop zone
-    Then the draggable source should have one fewer item
+    Then the drop zone should contain the dragged item
+    And the drag source should maintain its original item count

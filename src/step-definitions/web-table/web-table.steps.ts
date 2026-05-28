@@ -47,12 +47,10 @@ Then('the web table should contain the name {string}', async function (this: Cus
 })
 
 Then('the web table should be sorted by name alphabetically', async function (this: CustomWorld) {
-  const cells = this.page.locator('table tbody tr td:first-child')
-  const count = await cells.count()
-  if (count > 1) {
-    const first = (await cells.nth(0).textContent()) ?? ''
-    const second = (await cells.nth(1).textContent()) ?? ''
-    expect(first.localeCompare(second)).toBeLessThanOrEqual(0)
+  const page = new WebTablePage(this.page)
+  const names = await page.getNameColumnCellTexts()
+  if (names.length > 1) {
+    expect(names[0].localeCompare(names[1])).toBeLessThanOrEqual(0)
   }
 })
 

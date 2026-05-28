@@ -2,16 +2,12 @@ import { Page } from '@playwright/test'
 import { BasePage } from '../base.page'
 
 export class ButtonsPage extends BasePage {
-  private clickMeButton = () => this.page.getByRole('button', { name: 'Click Me' })
+  private clickMeButton = () => this.page.getByTestId('click-btn')
   private doubleClickButton = () => this.page.getByRole('button', { name: /double click/i })
   private rightClickButton = () => this.page.getByRole('button', { name: /right click/i })
   private disabledButton = () => this.page.getByRole('button', { name: /disabled button/i })
-  private enableToggleButton = () =>
-    this.page.getByRole('button', { name: /enable|disable/i }).first()
-  private clickResult = () =>
-    this.page
-      .locator('[class*="result"],[id*="result"],[class*="message"],[id*="message"]')
-      .first()
+  private enableToggleButton = () => this.page.getByTestId('toggle-enable-btn')
+  private clickResult = () => this.page.locator('[data-testid="button-alert"]')
 
   constructor(page: Page) {
     super(page)

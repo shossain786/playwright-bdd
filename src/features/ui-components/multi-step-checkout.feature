@@ -15,6 +15,7 @@ Feature: Multi-Step Checkout Form
     And I fill step 2 with shipping details
     And I proceed to the next step
     And I fill step 3 with payment details
+    And I proceed to the next step
     And I submit the checkout order
     Then I should see an order confirmation
 

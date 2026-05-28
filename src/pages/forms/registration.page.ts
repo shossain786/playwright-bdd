@@ -2,17 +2,15 @@ import { Page } from '@playwright/test'
 import { BasePage } from '../base.page'
 
 export class RegistrationPage extends BasePage {
-  private firstNameInput = () => this.page.getByLabel(/first name/i)
-  private lastNameInput = () => this.page.getByLabel(/last name/i)
-  private emailInput = () => this.page.getByLabel(/email/i)
-  private phoneInput = () => this.page.getByLabel(/phone/i)
-  private countrySelect = () => this.page.getByLabel(/country/i)
-  private bioTextarea = () => this.page.getByLabel(/bio/i)
-  private registerButton = () => this.page.getByRole('button', { name: /register|submit/i })
-  private successMessage = () =>
-    this.page.getByText(/registration successful|registered|thank you/i).first()
-  private validationErrors = () =>
-    this.page.locator('[class*="error"],[class*="invalid"],[class*="required"]')
+  private firstNameInput = () => this.page.getByTestId('firstname-input')
+  private lastNameInput = () => this.page.getByTestId('lastname-input')
+  private emailInput = () => this.page.getByTestId('email-input')
+  private phoneInput = () => this.page.getByTestId('phone-input')
+  private countrySelect = () => this.page.getByTestId('country-select')
+  private bioTextarea = () => this.page.getByTestId('bio-textarea')
+  private registerButton = () => this.page.getByTestId('register-submit-btn')
+  private successMessage = () => this.page.locator('[data-testid="toast-success"]')
+  private requiredFieldIndicators = () => this.page.locator('#registrationForm [aria-required="true"]')
 
   constructor(page: Page) {
     super(page)
@@ -39,7 +37,10 @@ export class RegistrationPage extends BasePage {
   }
 
   async getSelectedCountry(): Promise<string> {
-    return this.countrySelect().inputValue()
+    return this.countrySelect().evaluate((el) => {
+      const s = el as any
+      return s.options[s.selectedIndex]?.text ?? ''
+    })
   }
 
   async selectGender(gender: string): Promise<void> {
@@ -70,7 +71,7 @@ export class RegistrationPage extends BasePage {
     return this.helper.isVisible(this.successMessage())
   }
 
-  async hasValidationErrors(): Promise<boolean> {
-    return (await this.validationErrors().count()) > 0
+  async hasRequiredFields(): Promise<boolean> {
+    return (await this.requiredFieldIndicators().count()) > 0
   }
 }

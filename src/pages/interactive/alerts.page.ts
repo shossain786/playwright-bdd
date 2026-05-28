@@ -9,10 +9,7 @@ export class AlertsPage extends BasePage {
   private modalDialog = () => this.page.getByRole('dialog')
   private closeModalButton = () =>
     this.page.getByRole('button', { name: /close|dismiss|×|x/i }).last()
-  private resultText = () =>
-    this.page
-      .locator('[class*="result"],[id*="result"],[class*="output"],[id*="output"]')
-      .first()
+  private resultText = () => this.page.locator('[data-testid="alert-result"]')
 
   constructor(page: Page) {
     super(page)

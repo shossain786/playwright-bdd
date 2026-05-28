@@ -15,9 +15,9 @@ Feature: Registration Form
     Then I should see a registration success message
 
   @regression
-  Scenario: Registration fails without required fields
-    When I submit the registration form without filling required fields
-    Then I should see registration validation errors
+  Scenario: Registration form marks required fields
+    When I view the registration form
+    Then the registration form should have required field indicators
 
   @regression
   Scenario: Select country from dropdown

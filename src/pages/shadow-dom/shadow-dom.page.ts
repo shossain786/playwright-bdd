@@ -2,10 +2,9 @@ import { Page } from '@playwright/test'
 import { BasePage } from '../base.page'
 
 export class ShadowDomPage extends BasePage {
-  private shadowHost = () =>
-    this.page
-      .locator('shadow-host,[class*="shadow-host"],[id*="shadow"]')
-      .first()
+  private shadowHost = () => this.page.locator('[data-testid="simple-shadow-host"]')
+  private shadowInput = () => this.page.locator('[data-testid="simple-shadow-host"] input')
+  private shadowButton = () => this.page.locator('[data-testid="simple-shadow-host"] button')
 
   constructor(page: Page) {
     super(page)
@@ -17,9 +16,7 @@ export class ShadowDomPage extends BasePage {
 
   async getShadowText(): Promise<string> {
     return this.page.evaluate(() => {
-      const host = document.querySelector(
-        'shadow-host, [class*="shadow-host"], [id*="shadow"]'
-      )
+      const host = document.getElementById('simpleShadowHost')
       return host?.shadowRoot?.textContent ?? ''
     })
   }
@@ -30,45 +27,28 @@ export class ShadowDomPage extends BasePage {
   }
 
   async typeInShadowInput(text: string): Promise<void> {
-    await this.page.evaluate((inputText: string) => {
-      const host = document.querySelector(
-        'shadow-host, [class*="shadow-host"], [id*="shadow"]'
-      )
-      const input = host?.shadowRoot?.querySelector('input') as HTMLInputElement | null
-      if (input) {
-        input.value = inputText
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-        input.dispatchEvent(new Event('change', { bubbles: true }))
-      }
-    }, text)
+    await this.shadowInput().fill(text)
   }
 
   async getShadowInputValue(): Promise<string> {
-    return this.page.evaluate(() => {
-      const host = document.querySelector(
-        'shadow-host, [class*="shadow-host"], [id*="shadow"]'
-      )
-      const input = host?.shadowRoot?.querySelector('input') as HTMLInputElement | null
-      return input?.value ?? ''
-    })
+    return this.shadowInput().inputValue()
   }
 
   async clickShadowButton(): Promise<void> {
-    await this.page.evaluate(() => {
-      const host = document.querySelector(
-        'shadow-host, [class*="shadow-host"], [id*="shadow"]'
-      )
-      const button = host?.shadowRoot?.querySelector('button') as HTMLButtonElement | null
-      button?.click()
+    await this.page.evaluate(() => { delete (window as any).__shadowBtnMsg })
+    this.page.once('dialog', async (dialog) => {
+      const msg = dialog.message()
+      await dialog.accept()
+      await this.page.evaluate((m: string) => { (window as any).__shadowBtnMsg = m }, msg)
     })
+    await this.shadowButton().click()
   }
 
   async getShadowButtonResult(): Promise<string> {
-    return this.page.evaluate(() => {
-      const host = document.querySelector(
-        'shadow-host, [class*="shadow-host"], [id*="shadow"]'
-      )
-      return host?.shadowRoot?.querySelector('[class*="result"],[id*="result"]')?.textContent ?? ''
-    })
+    await this.page.waitForFunction(
+      () => typeof (window as any).__shadowBtnMsg === 'string',
+      { timeout: 5000 }
+    )
+    return this.page.evaluate(() => (window as any).__shadowBtnMsg ?? '')
   }
 }

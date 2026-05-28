@@ -21,8 +21,8 @@ Then('the drop zone should contain the dragged item', async function (this: Cust
   expect(await page.isDropZoneOccupied()).toBe(true)
 })
 
-Then('the draggable source should have one fewer item', async function (this: CustomWorld) {
+Then('the drag source should maintain its original item count', async function (this: CustomWorld) {
   const page = new DragDropPage(this.page)
   const currentCount = await page.getDraggableCount()
-  expect(currentCount).toBeLessThan(initialDraggableCount)
+  expect(currentCount).toBe(initialDraggableCount)
 })

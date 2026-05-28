@@ -33,6 +33,7 @@ export class DataTablePage extends BasePage {
   }
 
   async clickDeleteSelected(): Promise<void> {
+    this.page.once('dialog', (dialog) => dialog.accept())
     await this.helper.waitAndClick(this.deleteSelectedButton())
   }
 
@@ -41,11 +42,7 @@ export class DataTablePage extends BasePage {
   }
 
   async isFirstRowEditable(): Promise<boolean> {
-    const firstRow = this.page.locator('table tbody tr:first-child')
-    return (
-      (await this.helper.isVisible(firstRow.locator('input[type="text"]').first(), 3000)) ||
-      (await this.helper.isVisible(firstRow.locator('[contenteditable]').first(), 3000))
-    )
+    return this.helper.isVisible(this.page.locator('#editModal'), 3000)
   }
 
   async clickColumnHeader(name: string): Promise<void> {

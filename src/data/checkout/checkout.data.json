@@ -5,9 +5,14 @@
   },
   "step2": {
     "address": "123 Automation Street",
-    "city": "Pune"
+    "city": "Pune",
+    "zip": "411001",
+    "country": "in"
   },
   "step3": {
-    "cardNumber": "4111111111111111"
+    "cardName": "John Doe",
+    "cardNumber": "4111111111111111",
+    "expiry": "12/26",
+    "cvv": "123"
   }
 }

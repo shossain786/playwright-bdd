@@ -4,10 +4,7 @@ import { BasePage } from '../base.page'
 
 export class FileUploadPage extends BasePage {
   private fileInput = () => this.page.locator('input[type="file"]').first()
-  private uploadedFileDisplay = () =>
-    this.page
-      .locator('[class*="file-name"],[class*="uploaded"],[class*="file-info"],[id*="file"]')
-      .first()
+  private uploadedFileDisplay = () => this.page.locator('[data-testid="file-list"]')
 
   constructor(page: Page) {
     super(page)
@@ -23,6 +20,12 @@ export class FileUploadPage extends BasePage {
   }
 
   async isFileNameDisplayed(filename: string): Promise<boolean> {
+    const uploadedFile = this.page.locator('[data-testid="uploaded-file"]').first()
+    try {
+      await uploadedFile.waitFor({ state: 'visible', timeout: 5000 })
+    } catch {
+      return false
+    }
     const displayed = await this.getDisplayedFileName()
     return displayed.includes(filename)
   }

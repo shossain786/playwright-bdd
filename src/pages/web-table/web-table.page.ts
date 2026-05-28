@@ -1,23 +1,16 @@
 import { Page } from '@playwright/test'
 import { BasePage } from '../base.page'
-import { config } from '../../support/env'
 
 export class WebTablePage extends BasePage {
-  private table = () => this.page.locator('table').first()
-  private tableHeaders = () => this.page.locator('table thead th')
-  private tableRows = () => this.page.locator('table tbody tr')
-  private addRowButton = () => this.page.getByRole('button', { name: /add row/i })
-  private deleteButton = () => this.page.getByRole('button', { name: /delete/i }).first()
-  private selectAllCheckbox = () =>
-    this.page.locator('table thead input[type="checkbox"]')
+  private table = () => this.page.locator('[data-testid="user-table"]')
+  private tableHeaders = () => this.page.locator('[data-testid="user-table"] thead th')
+  private tableRows = () => this.page.locator('[data-testid="user-table"] tbody tr')
+  private addRowButton = () => this.page.locator('[data-testid="add-row-btn"]')
+  private deleteButton = () => this.page.locator('[data-testid="delete-row-btn"]')
+  private selectAllCheckbox = () => this.page.locator('[data-testid="select-all-checkbox"]')
 
   constructor(page: Page) {
     super(page)
-  }
-
-  async navigateToWebTable(): Promise<void> {
-    await this.page.goto(`${config.baseUrl}/table`)
-    await this.page.waitForLoadState('networkidle')
   }
 
   async isTableVisible(): Promise<boolean> {
@@ -34,16 +27,22 @@ export class WebTablePage extends BasePage {
 
   async tableContainsText(text: string): Promise<boolean> {
     return this.helper.isVisible(
-      this.page.getByRole('cell', { name: text }).first()
+      this.page.locator('[data-testid="user-table"] tbody td').filter({ hasText: text }).first()
     )
   }
 
   async clickColumnHeader(name: string): Promise<void> {
-    await this.page.getByRole('columnheader', { name }).click()
+    await this.page.locator(`th[data-sort="${name.toLowerCase()}"]`).click()
   }
 
-  async getFirstColumnCellText(): Promise<string> {
-    return (await this.tableRows().first().locator('td').first().textContent()) ?? ''
+  async getNameColumnCellTexts(): Promise<string[]> {
+    const cells = this.page.locator('[data-testid="user-table"] tbody tr td:nth-child(2)')
+    const count = await cells.count()
+    const texts: string[] = []
+    for (let i = 0; i < count; i++) {
+      texts.push((await cells.nth(i).textContent()) ?? '')
+    }
+    return texts
   }
 
   async clickAddRow(): Promise<void> {
@@ -55,6 +54,7 @@ export class WebTablePage extends BasePage {
   }
 
   async clickDelete(): Promise<void> {
+    this.page.once('dialog', (dialog) => dialog.accept())
     await this.helper.waitAndClick(this.deleteButton())
   }
 

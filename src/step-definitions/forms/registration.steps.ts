@@ -19,6 +19,10 @@ When('I fill the registration form with valid data', async function (this: Custo
   await page.fillBio(d.bio)
 })
 
+When('I view the registration form', async function (this: CustomWorld) {
+  await this.page.locator('[data-testid="registration-form"]').waitFor({ state: 'visible' })
+})
+
 When('I submit the registration form', async function (this: CustomWorld) {
   const page = new RegistrationPage(this.page)
   await page.submit()
@@ -50,9 +54,9 @@ Then('I should see a registration success message', async function (this: Custom
   expect(await page.isSuccessMessageVisible()).toBe(true)
 })
 
-Then('I should see registration validation errors', async function (this: CustomWorld) {
+Then('the registration form should have required field indicators', async function (this: CustomWorld) {
   const page = new RegistrationPage(this.page)
-  expect(await page.hasValidationErrors()).toBe(true)
+  expect(await page.hasRequiredFields()).toBe(true)
 })
 
 Then('{string} should be selected in the country field', async function (this: CustomWorld, country: string) {

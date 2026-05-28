@@ -3,9 +3,7 @@ import { BasePage } from '../base.page'
 
 export class TabsPage extends BasePage {
   private tab = (name: string) =>
-    this.page.getByRole('tab', { name }).or(
-      this.page.locator(`[class*="tab"]`).filter({ hasText: name })
-    )
+    this.page.locator(`[data-testid="tab-${name.toLowerCase()}"]`)
 
   constructor(page: Page) {
     super(page)
