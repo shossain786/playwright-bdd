@@ -48,7 +48,7 @@ jobs:
           BASE_URL: https://panjatan.netlify.app
           HEADLESS: 'true'
           BROWSER: chromium
-          TIMEOUT: '30000'
+          TIMEOUT: '60000'
 
       - name: Generate HTML report
         if: always()

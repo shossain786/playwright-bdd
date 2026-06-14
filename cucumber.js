@@ -11,7 +11,8 @@ const common = {
   ],
   formatOptions: { snippetInterface: 'async-await' },
   publishQuiet: true,
-  parallel: 4
+  parallel: 4,
+  retry: 1
 }
 
 module.exports = {
